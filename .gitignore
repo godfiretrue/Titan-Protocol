@@ -1,0 +1,7 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Private Operator brain and internal nested git tree
+.operator/
+/fall of titans/

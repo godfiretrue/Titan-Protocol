@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://tlpn6n3qw3dk"]
+
+[ext_resource type="Script" uid="uid://bbbcxlg8w7yll" path="res://scripts/ui/main_menu.gd" id="1_sl1te"]
+
+[node name="MainMenu" type="Control" unique_id=1668015304]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_sl1te")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=45810524]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.035, 0.04, 0.075, 1)
+
+[node name="MenuMargin" type="MarginContainer" parent="." unique_id=356795743]
+layout_mode = 0
+anchor_right = 0.55
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 96
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 64
+
+[node name="Column" type="VBoxContainer" parent="MenuMargin" unique_id=187260948]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="MenuMargin/Column" unique_id=1180554256]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "TITAN PROTOCOL"
+
+[node name="StartButton" type="Button" parent="MenuMargin/Column" unique_id=1343713161]
+custom_minimum_size = Vector2(320, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Start Mission"
+
+[node name="QuitButton" type="Button" parent="MenuMargin/Column" unique_id=481663335]
+custom_minimum_size = Vector2(320, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Quit"

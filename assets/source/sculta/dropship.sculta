@@ -1,0 +1,12 @@
+units("m")
+
+_fuselage = box(1.6, 3.8, 0.8, at=(0, 0, 0))
+_nose = cone(0.8, 0.2, 1.2, 8) | rot(-90, 0, 0) | move(0, -2.4, 0)
+_wing = box(4.2, 1.1, 0.16, at=(0, 0.3, 0.05))
+_engine_l = cyl(0.32, 0.7, 10) | rot(90, 0, 0) | move(-0.7, 2.0, -0.1)
+_engine_r = cyl(0.32, 0.7, 10) | rot(90, 0, 0) | move(0.7, 2.0, -0.1)
+_tail = box(0.14, 1.0, 0.9, at=(0, 1.8, 0.55))
+
+dropship = union([_fuselage, _nose, _wing, _engine_l, _engine_r, _tail]) | bevel(all, 0.04, 1) | flat() | mat("ShipHull", color=(0.10, 0.14, 0.22), metallic=0.5, roughness=0.45)
+ship_glow_l = cyl(0.2, 0.05, 10) | rot(90, 0, 0) | move(-0.7, 2.36, -0.1) | mat("EngineGlow", color=(0.2, 0.6, 1.0), emissive=(0.1, 0.5, 1.0))
+ship_glow_r = cyl(0.2, 0.05, 10) | rot(90, 0, 0) | move(0.7, 2.36, -0.1) | mat("EngineGlow", color=(0.2, 0.6, 1.0), emissive=(0.1, 0.5, 1.0))

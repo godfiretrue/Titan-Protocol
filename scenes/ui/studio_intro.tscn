@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://du4ebehslorl8"]
+
+[ext_resource type="Script" uid="uid://buq0bcudjh5jh" path="res://scripts/ui/studio_intro.gd" id="1_tn0y2"]
+
+[node name="StudioIntro" type="Control" unique_id=1749703690]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_tn0y2")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1999220112]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.025, 0.05, 1)
+
+[node name="Mark" type="TextureRect" parent="." unique_id=627690604]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Flare" type="ColorRect" parent="." unique_id=401955797]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Wordmark" type="TextureRect" parent="." unique_id=1977521907]
+layout_mode = 0
+mouse_filter = 2

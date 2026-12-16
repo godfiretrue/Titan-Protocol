@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bi5k83aag70a7"]
+
+[ext_resource type="Script" uid="uid://dcmp5vmyv377u" path="res://scripts/player/pilot_controller.gd" id="1_qrdre"]
+[ext_resource type="Script" uid="uid://dvkc6ksae7rf3" path="res://scripts/player/pilot_weapon.gd" id="2_b6tc7"]
+[ext_resource type="Resource" uid="uid://cmhj1nb3jxxr0" path="res://data/default_loadout.tres" id="3_4f3wv"]
+[ext_resource type="PackedScene" uid="uid://di8kmdcfr7o7y" path="res://assets/models/pilot_rifle.glb" id="4_4f3wv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qrdre"]
+radius = 0.4
+height = 1.8
+
+[node name="Pilot" type="CharacterBody3D" unique_id=235790141]
+script = ExtResource("1_qrdre")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=110773578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+current = true
+fov = 90.0
+
+[node name="RifleModel" parent="Camera3D" unique_id=5327014 instance=ExtResource("4_4f3wv")]
+transform = Transform3D(-0.3, 0, -4.5298744e-08, 0, 0.3, 0, 4.5298744e-08, 0, -0.3, 0.28, -0.18, -0.5)
+
+[node name="WallCheckLeft" type="RayCast3D" parent="." unique_id=323872712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="WallCheckRight" type="RayCast3D" parent="." unique_id=533365767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=909991888]
+shape = SubResource("CapsuleShape3D_qrdre")
+
+[node name="Weapon" type="Node3D" parent="." unique_id=514043682]
+script = ExtResource("2_b6tc7")
+loadout = ExtResource("3_4f3wv")

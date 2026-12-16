@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ci2men82f5g7g"]
+
+[ext_resource type="Script" uid="uid://dhwi0xydhcmvv" path="res://scripts/enemies/enemy_bot.gd" id="1_wfpqf"]
+[ext_resource type="PackedScene" uid="uid://duo6twjt76rnn" path="res://assets/models/enemy_bot.glb" id="2_538is"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_538is"]
+radius = 0.4
+height = 1.8
+
+[node name="Bot" type="CharacterBody3D" unique_id=1185433687]
+script = ExtResource("1_wfpqf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1310541089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_538is")
+
+[node name="Muzzle" type="Node3D" parent="." unique_id=332466708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.6)
+
+[node name="BotModel" parent="." unique_id=1971295354 instance=ExtResource("2_538is")]

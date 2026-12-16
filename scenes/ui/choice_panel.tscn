@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bfoq30ag8at11"]
+
+[ext_resource type="Script" uid="uid://c62fsirwxpc5o" path="res://scripts/ui/choice_panel.gd" id="1_l18wy"]
+
+[node name="ChoicePanel" type="CanvasLayer" unique_id=996445945]
+script = ExtResource("1_l18wy")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1148342346]
+anchors_preset = -1
+anchor_left = 0.32
+anchor_top = 0.32
+anchor_right = 0.68
+anchor_bottom = 0.68
+
+[node name="Margin" type="MarginContainer" parent="PanelContainer" unique_id=1090247177]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="PanelContainer/Margin" unique_id=251606995]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Prompt" type="Label" parent="PanelContainer/Margin/VBox" unique_id=458466363]
+layout_mode = 2
+text = " operative is down."
+autowrap_mode = 3
+
+[node name="SpareButton" type="Button" parent="PanelContainer/Margin/VBox" unique_id=1825749469]
+layout_mode = 2
+text = "1 — Spare"
+
+[node name="EliminateButton" type="Button" parent="PanelContainer/Margin/VBox" unique_id=2027846538]
+layout_mode = 2
+text = "2 — Eliminate"

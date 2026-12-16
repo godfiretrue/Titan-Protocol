@@ -1,0 +1,14 @@
+units("m")
+
+_torso = box(2.2, 1.0, 1.4, at=(0, 0, 2.2))
+_pelvis = box(1.4, 0.8, 0.6, at=(0, 0, 1.5))
+_shoulder_l = box(0.8, 1.0, 0.9, at=(-1.4, 0, 2.35))
+_shoulder_r = box(0.8, 1.0, 0.9, at=(1.4, 0, 2.35))
+_leg_l = box(0.55, 0.6, 1.6, at=(-0.6, 0, 0.6))
+_leg_r = box(0.55, 0.6, 1.6, at=(0.6, 0, 0.6))
+_foot_l = box(0.8, 1.2, 0.25, at=(-0.6, -0.2, -0.25))
+_foot_r = box(0.8, 1.2, 0.25, at=(0.6, -0.2, -0.25))
+_cockpit = box(1.0, 0.35, 0.7, at=(0, -0.45, 2.45))
+
+titan_chassis = union([_torso, _pelvis, _shoulder_l, _shoulder_r, _leg_l, _leg_r, _foot_l, _foot_r]) | cut(_cockpit) | bevel(all, 0.06, 1) | flat() | mat("TitanArmor", color=(0.06, 0.28, 0.30), metallic=0.45, roughness=0.4, emissive=(0.0, 0.10, 0.10))
+titan_lights = box(0.6, 0.06, 0.12, at=(0, -0.53, 2.55)) | mat("TitanNeon", color=(0.1, 0.9, 0.8), emissive=(0.0, 1.0, 0.8))

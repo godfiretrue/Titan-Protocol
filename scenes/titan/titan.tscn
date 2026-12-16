@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cnvpwtula53pn"]
+
+[ext_resource type="Script" uid="uid://bleyqh4or6pfi" path="res://scripts/titan/titan.gd" id="1_5g0r2"]
+[ext_resource type="PackedScene" uid="uid://mtrf6pf8l3xl" path="res://assets/models/titan_chassis.glb" id="2_1kq3k"]
+[ext_resource type="PackedScene" uid="uid://duh4ejbdu5b0s" path="res://assets/models/titan_cannon.glb" id="3_lqkwq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rcnmt"]
+size = Vector3(2.4, 3.2, 1.6)
+
+[node name="Titan" type="CharacterBody3D" unique_id=588465405]
+script = ExtResource("1_5g0r2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=301929311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("BoxShape3D_rcnmt")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=459168635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+fov = 80.0
+
+[node name="Muzzle" type="Node3D" parent="." unique_id=1145127998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 1.2)
+
+[node name="ChassisModel" parent="." unique_id=1425512786 instance=ExtResource("2_1kq3k")]
+
+[node name="CannonModel" parent="." unique_id=1665807597 instance=ExtResource("3_lqkwq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.9)
