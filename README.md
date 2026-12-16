@@ -2,7 +2,7 @@
 
 A Warp Studio game — early playable prototype built in Godot 4.7.2 with GDScript.
 
-Titan Protocol is a Titanfall-inspired, fast 3D FPS about an **unaligned pilot** with no faction, guided only by a personal sense of justice. The first playable slice is a single-player mission in a neon corporate district: fight through Helix robots and mercenary forces, use pilot mobility, call or pilot a Titan, and decide whether defeated enemies are spared or eliminated.
+Titan Protocol is a Titanfall-inspired, fast 3D FPS about an **unaligned pilot** with no faction, guided only by a personal sense of justice. The first playable slice is a single-player mission in a neon corporate district: fight through Helix robots and mercenary forces, use pilot mobility, call or pilot a Titan, and face the consequences when you spare or eliminate defeated enemies through your actions.
 
 > Public title note: "Titanfall" is a trademark. The public project name is **Titan Protocol**.
 
@@ -12,15 +12,16 @@ This is an **early prototype**, not a finished game.
 
 Implemented so far:
 
-- Warp Studio splash → main menu → first mission flow.
-- Pilot movement: WASD, sprint, jump + double jump, air strafe, automatic wall-run near walls, slide.
-- Pilot weapon: hitscan pulse rifle with ammo, reload, tracers, and modular damage stats.
-- Enemy bots: chase, shoot, faction-specific stats and colors, three mission targets plus one non-target Helix bot.
-- Titan: AI companion, pilotable mode, dash/evade, ejection, low-health auto-eject.
+- Warp Studio splash → centered main menu → first mission flow.
+- Pilot movement: WASD, sprint, jump + double jump, air strafe, automatic wall-run near walls, slide with a real speed burst.
+- Pilot weapon: hitscan pulse rifle with ammo, 1.1 s reload, tracers, hit markers, and modular damage stats.
+- Pilot death: brief downed state, checkpoint respawn after two seconds, mouse release and recapture.
+- Enemy bots: faction-specific stats, colors, and behaviors (guard, flank, rush, snipe), three mission targets plus one non-target Helix bot.
+- Titan: AI companion that supports only when you fire, pilotable mode, dash/evade, ejection, low-health auto-eject.
 - Modular loadout data: chassis, weapon, ability, cosmetic; speed/armor/damage multipliers.
-- Choice system: spare-or-eliminate with standing changes and mission completion state.
+- Implicit spare-or-eliminate: spare a glowing downed target with `E` to gain an ally; shoot it to eliminate and trigger a Helix reinforcement. No written prompt or paused panel.
 - Low-poly hard-surface assets authored in Sculta: Titan chassis, pilot rifle, Titan cannon, dropship, enemy bot.
-- Debug HUD showing speed, movement state, FPS, pilot HP, ammo, Titan HP, loadout, objective, and standing.
+- Player HUD with objective, consequence text, health, ammo, Titan state, and hit marker; press `F3` for the debug block (speed, state, FPS, loadout).
 
 Planned later:
 
@@ -38,7 +39,7 @@ Planned later:
 1. Open this folder in Godot 4.7.2.
 2. Press Play (F6/F5). The main scene is `res://scenes/ui/studio_intro.tscn`.
 3. The Warp Studio splash plays first. Press any key to skip it.
-4. On the main menu, use **Tab → Enter** to press *Start Mission*. Mouse clicks may require the game window to be focused.
+4. On the main menu, click **Start Mission**, or use **Tab → Enter**. Mouse clicks require the game window to be focused.
 
 ## Controls
 
@@ -55,16 +56,17 @@ Planned later:
 | Enter / exit Titan | E |
 | Eject | Q |
 | Titan dash | Shift while piloting |
-| Choice: spare | 1 |
-| Choice: eliminate | 2 |
+| Spare a downed target | E near the glowing downed body |
+| Eliminate a downed target | Shoot the glowing downed body |
+| Toggle debug HUD | F3 |
 
 ## Project layout
 
-- `scenes/ui/` — splash, main menu, choice panel.
+- `scenes/ui/` — splash and main menu. The choice is handled in-world with no UI scene.
 - `scenes/levels/greybox_arena.tscn` — first mission arena.
 - `scenes/player/`, `scenes/titan/`, `scenes/enemies/` — playable actors.
 - `scripts/` — GDScript for movement, weapons, AI, Titan, mission logic, UI, and quality settings.
-- `data/` — loadout, faction, and choice Resources (`.tres`).
+- `data/` — loadout, faction, and choice-tuning Resources (`.tres`).
 - `assets/source/sculta/` — Sculta-Pipe source files for hard-surface models.
 - `assets/models/` — exported GLB models and preview PNGs.
 - `assets/branding/`, `shaders/` — Warp Studio splash assets.
@@ -82,7 +84,8 @@ The project includes the native `godot-ai` MCP addon (v4.5.3) under `addons/godo
 
 - Performance is tuned for an Intel UHD 620 iGPU at a 720p-equivalent internal render scale. On stronger GPUs, settings can be raised through `scripts/systems/quality_settings.gd`.
 - The mission is intentionally short and greybox-styled; visual polish and full level art are later phases.
-- Mouse click on menu buttons may not register when the game window is not focused; keyboard navigation works reliably.
+- Mouse clicks on menu buttons require the game window to be focused; keyboard navigation works reliably.
+- AI-driven MCP input can hold an action but does not always produce just-pressed events; real keyboard input is authoritative for edge-triggered actions like reload and interact.
 - Stale editor-log parser entries from earlier class-cache reloads may remain in the Godot editor log, but they do not appear during runs.
 
 ## Roadmap
@@ -91,5 +94,6 @@ The project includes the native `godot-ai` MCP addon (v4.5.3) under `addons/godo
 2. Greybox movement slice — done.
 3. Combat, bots, Titan core, loadouts — done.
 4. First mission, factions, choices, Warp Studio splash — done.
-5. Online co-op.
-6. Full game, performance pass, free itch.io release.
+5. Review-driven fixes: implicit choice, player HUD, death/respawn, feedback — done.
+6. Online co-op.
+7. Full game, performance pass, free itch.io release.

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d34jfafc232fr"
-path="res://.godot/imported/choice.png-9668f1dc88745fc00a076e5f88176b05.ctex"
+uid="uid://cfoerl76nvu5c"
+path="res://.godot/imported/consequence.png-99b065c74e2ce6354389760baf105997.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://judge_pack/screenshots/choice.png"
-dest_files=["res://.godot/imported/choice.png-9668f1dc88745fc00a076e5f88176b05.ctex"]
+source_file="res://judge_pack/screenshots/consequence.png"
+dest_files=["res://.godot/imported/consequence.png-99b065c74e2ce6354389760baf105997.ctex"]
 
 [params]
 

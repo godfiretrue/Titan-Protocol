@@ -128,7 +128,9 @@ func _ai_move(delta: float) -> void:
             velocity.x = move_toward(velocity.x, 0.0, 8.0 * delta)
             velocity.z = move_toward(velocity.z, 0.0, 8.0 * delta)
     _fire_timer -= delta
-    if enemy != null and is_instance_valid(enemy) and _fire_timer <= 0.0:
+    # Support fire: as a companion the Titan assists only while the player fights.
+    if enemy != null and is_instance_valid(enemy) and _fire_timer <= 0.0 \
+        and Input.is_action_pressed("fire"):
         _fire_at(enemy.global_position + Vector3.UP)
 
 func _fire() -> void:

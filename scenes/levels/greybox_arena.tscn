@@ -12,7 +12,6 @@
 [ext_resource type="Resource" uid="uid://douhos2gkjf54" path="res://data/factions/helix.tres" id="10_6ifc0"]
 [ext_resource type="Script" uid="uid://3qmrbfwj00wq" path="res://scripts/systems/mission_director.gd" id="11_yktcl"]
 [ext_resource type="Resource" uid="uid://c5le168gvhdks" path="res://data/choices/spare_or_eliminate.tres" id="12_d0deq"]
-[ext_resource type="PackedScene" uid="uid://bfoq30ag8at11" path="res://scenes/ui/choice_panel.tscn" id="13_bou5a"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7l1bs"]
 albedo_color = Color(0.07, 0.09, 0.16, 1)
@@ -85,30 +84,6 @@ script = ExtResource("3_nnd25")
 offset_right = 340.0
 offset_bottom = 200.0
 
-[node name="SpeedLabel" type="Label" parent="DebugHud/Panel" unique_id=475939194]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 73.0
-offset_bottom = 31.0
-text = "SpeedLabel"
-
-[node name="StateLabel" type="Label" parent="DebugHud/Panel" unique_id=1458358470]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 28.0
-offset_right = 148.0
-offset_bottom = 51.0
-text = "StateLabel"
-
-[node name="FpsLabel" type="Label" parent="DebugHud/Panel" unique_id=548221581]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 48.0
-offset_right = 53.0
-offset_bottom = 71.0
-text = "FpsLabel"
-
 [node name="HealthLabel" type="Label" parent="DebugHud/Panel" unique_id=1268759960]
 layout_mode = 0
 offset_left = 8.0
@@ -133,14 +108,6 @@ offset_right = 9.0
 offset_bottom = 131.0
 text = "TitanLabel"
 
-[node name="LoadoutLabel" type="Label" parent="DebugHud/Panel" unique_id=33977546]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 128.0
-offset_right = 9.0
-offset_bottom = 151.0
-text = "LoadoutLabel"
-
 [node name="ObjectiveLabel" type="Label" parent="DebugHud/Panel" unique_id=867300066]
 layout_mode = 0
 offset_left = 8.0
@@ -156,6 +123,45 @@ offset_top = 168.0
 offset_right = 332.0
 offset_bottom = 191.0
 text = "StandingLabel"
+
+[node name="ConsequenceLabel" type="Label" parent="DebugHud/Panel" unique_id=476693988]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 128.0
+offset_right = 340.0
+offset_bottom = 151.0
+
+[node name="DebugPanel" type="Control" parent="DebugHud" unique_id=1407652605]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="SpeedLabel" type="Label" parent="DebugHud/DebugPanel" unique_id=581429024]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 180.0
+offset_bottom = 31.0
+
+[node name="StateLabel" type="Label" parent="DebugHud/DebugPanel" unique_id=464033213]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 28.0
+offset_right = 180.0
+offset_bottom = 51.0
+
+[node name="FpsLabel" type="Label" parent="DebugHud/DebugPanel" unique_id=1767840563]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 48.0
+offset_right = 180.0
+offset_bottom = 71.0
+
+[node name="HitMarker" type="Label" parent="DebugHud" unique_id=1648430383]
+offset_left = 560.0
+offset_top = 300.0
+offset_right = 574.0
+offset_bottom = 323.0
+text = "✕"
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=1744502316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -245,5 +251,5 @@ faction = ExtResource("10_6ifc0")
 [node name="MissionDirector" type="Node" parent="." unique_id=1174423405]
 script = ExtResource("11_yktcl")
 choice = ExtResource("12_d0deq")
-
-[node name="ChoicePanel" parent="." unique_id=996445945 instance=ExtResource("13_bou5a")]
+bot_scene = ExtResource("4_nnd25")
+reinforcement_faction = ExtResource("10_6ifc0")

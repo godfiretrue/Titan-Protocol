@@ -15,16 +15,16 @@ The public title is **Titan Protocol**, a Warp Studio game. "Titanfall" is a tra
 - Hitscan pulse rifle with ammo/reload and modular damage stats.
 - Four enemy bots: three faction mission targets (Kestrel Contractors, Rust Hounds, Vulture Syndicate) and one non-target Helix robot.
 - Titan: AI companion, pilotable mode, dash/evade, E ejection, low-health auto-eject.
-- Data-driven loadouts, factions, and a spare-or-eliminate choice.
+- Data-driven loadouts, factions, and an **implicit in-world** spare-or-eliminate decision with visible consequences.
 - Five Sculta-authored low-poly hard-surface models: Titan chassis, pilot rifle, Titan cannon, dropship, enemy bot.
-- Debug HUD with movement, combat, objective, and standing readouts.
+- Player HUD with health, ammo, Titan state, objective, standing, and consequences; F3 toggles the debug block.
 
 ## How to run
 
 1. Open the project root in Godot 4.7.2.
 2. Press Play. Main scene: `res://scenes/ui/studio_intro.tscn`.
 3. Skip the splash with any key.
-4. Use **Tab → Enter** to start the mission (mouse clicks need the game window focused).
+4. Click **Start Mission**, or use **Tab → Enter** if the window is not focused.
 5. Controls are in the root `README.md`.
 
 ## Artifacts in this pack
@@ -32,9 +32,9 @@ The public title is **Titan Protocol**, a Warp Studio game. "Titanfall" is a tra
 - `screenshots/splash.png` — Warp Studio splash.
 - `screenshots/main_menu.png` — main menu.
 - `screenshots/mission.png` — in-mission HUD and arena.
-- `screenshots/choice.png` — paused spare/eliminate choice.
+- `screenshots/consequence.png` — implicit spare outcome shown in the world, with no choice panel.
 - `screenshots/spare_outcome.png` — standing after sparing a target.
-- `screenshots/mission_complete.png` — final standing after eliminating all targets.
+- `screenshots/mission_complete.png` — final standing after resolving all targets.
 - `titan_protocol_showcase.mp4` — 10-second slideshow of those captures.
 
 ## Rubric — score each 1 to 5
@@ -59,7 +59,7 @@ Use 1 = major problem, 3 = acceptable prototype, 5 = strong even for a larger ga
 
 - Do wall-run, double jump, slide, and Titan dash read as fast and responsive?
 - Is the HUD readable without clutter?
-- Is the choice panel interruption understandable and fair?
+- Is the in-world spare/eliminate consequence readable without a written prompt?
 - Does the Titan read as both a companion and a vehicle?
 
 ### 4. Art and presentation
