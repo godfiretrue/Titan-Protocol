@@ -20,6 +20,7 @@ Implemented so far:
 - Titan: AI companion that supports only when you fire, pilotable mode, dash/evade, ejection, low-health auto-eject.
 - Modular loadout data: chassis, weapon, ability, cosmetic; speed/armor/damage multipliers.
 - Implicit spare-or-eliminate: spare a glowing downed target with `E` to gain an ally; shoot it to eliminate and trigger a Helix reinforcement. No written prompt or paused panel.
+- A larger, stylistically consistent **Neon District** map: arrival plaza, sliding gate, wall-run corridor, jump platforms, combat plaza, corporate towers, skybridge, and perimeter city blocks.
 - Low-poly hard-surface assets authored in Sculta: Titan chassis, pilot rifle, Titan cannon, dropship, enemy bot.
 - Player HUD with objective, consequence text, health, ammo, Titan state, and hit marker; press `F3` for the debug block (speed, state, FPS, loadout).
 
@@ -63,7 +64,7 @@ Planned later:
 ## Project layout
 
 - `scenes/ui/` — splash and main menu. The choice is handled in-world with no UI scene.
-- `scenes/levels/greybox_arena.tscn` — first mission arena.
+- `scenes/levels/neon_district.tscn` — first mission level: arrival plaza, traversal lane, combat plaza, and corporate towers; `greybox_arena.tscn` is kept as the earlier test arena.
 - `scenes/player/`, `scenes/titan/`, `scenes/enemies/` — playable actors.
 - `scripts/` — GDScript for movement, weapons, AI, Titan, mission logic, UI, and quality settings.
 - `data/` — loadout, faction, and choice-tuning Resources (`.tres`).
@@ -83,7 +84,7 @@ The project includes the native `godot-ai` MCP addon (v4.5.3) under `addons/godo
 ## Known issues
 
 - Performance is tuned for an Intel UHD 620 iGPU at a 720p-equivalent internal render scale. On stronger GPUs, settings can be raised through `scripts/systems/quality_settings.gd`.
-- The mission is intentionally short and greybox-styled; visual polish and full level art are later phases.
+- The mission is still short; the Neon District is a first coherent blockout, not a fully detailed city. Visual polish and denser level art are later phases.
 - Mouse clicks on menu buttons require the game window to be focused; keyboard navigation works reliably.
 - AI-driven MCP input can hold an action but does not always produce just-pressed events; real keyboard input is authoritative for edge-triggered actions like reload and interact.
 - Stale editor-log parser entries from earlier class-cache reloads may remain in the Godot editor log, but they do not appear during runs.
@@ -95,5 +96,6 @@ The project includes the native `godot-ai` MCP addon (v4.5.3) under `addons/godo
 3. Combat, bots, Titan core, loadouts — done.
 4. First mission, factions, choices, Warp Studio splash — done.
 5. Review-driven fixes: implicit choice, player HUD, death/respawn, feedback — done.
-6. Online co-op.
-7. Full game, performance pass, free itch.io release.
+6. Neon District level blockout — done.
+7. Online co-op.
+8. Full game, performance pass, free itch.io release.

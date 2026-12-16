@@ -18,6 +18,7 @@ The public title is **Titan Protocol**, a Warp Studio game. "Titanfall" is a tra
 - Data-driven loadouts, factions, and an **implicit in-world** spare-or-eliminate decision with visible consequences.
 - Five Sculta-authored low-poly hard-surface models: Titan chassis, pilot rifle, Titan cannon, dropship, enemy bot.
 - Player HUD with health, ammo, Titan state, objective, standing, and consequences; F3 toggles the debug block.
+- The Neon District: a larger coherent level with arrival plaza, wall-run lane, jump platforms, combat plaza, towers, skybridge, and city perimeter.
 
 ## How to run
 
@@ -31,11 +32,12 @@ The public title is **Titan Protocol**, a Warp Studio game. "Titanfall" is a tra
 
 - `screenshots/splash.png` — Warp Studio splash.
 - `screenshots/main_menu.png` — main menu.
-- `screenshots/mission.png` — in-mission HUD and arena.
+- `screenshots/mission.png` — in-mission HUD and the earlier greybox arena.
+- `screenshots/district.png` — the Neon District combat plaza, corporate towers, and dropship.
 - `screenshots/consequence.png` — implicit spare outcome shown in the world, with no choice panel.
 - `screenshots/spare_outcome.png` — standing after sparing a target.
 - `screenshots/mission_complete.png` — final standing after resolving all targets.
-- `titan_protocol_showcase.mp4` — 10-second slideshow of those captures.
+- `titan_protocol_showcase.mp4` — 10-second 1280×720 slideshow of the seven captures above.
 
 ## Rubric — score each 1 to 5
 
