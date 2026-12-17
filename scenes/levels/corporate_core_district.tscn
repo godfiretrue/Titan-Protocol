@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cj00sqeysox0y"]
+
+[ext_resource type="Script" path="res://scripts/levels/corporate_core_district.gd" id="1_47kwt"]
+
+[node name="CorporateCoreDistrict" type="Node3D" unique_id=1884522989]
+script = ExtResource("1_47kwt")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1781711687]
+transform = Transform3D(1, 0, 0, 0, 0.992546, 0.121869, 0, -0.121869, 0.992546, 0, 9, 42)
+current = true
+fov = 70.0

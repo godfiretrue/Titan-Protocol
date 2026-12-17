@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cjs1uq8053f7a"]
+
+[ext_resource type="Script" uid="uid://o4yhs6b041b6" path="res://scripts/levels/undercity_district.gd" id="1_m0jl6"]
+
+[node name="UndercityDistrict" type="Node3D" unique_id=310930174]
+script = ExtResource("1_m0jl6")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1393221890]
+transform = Transform3D(1, 0, 0, 0, 0.9848078, -0.1736482, 0, 0.1736482, 0.9848078, 0, 6, 2)
+fov = 75
+current = true

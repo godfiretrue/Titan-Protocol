@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/city_tech_spike.gd" id="1_spike"]
+
+[node name="CityTechSpike" type="Node3D"]
+script = ExtResource("1_spike")
+
+[node name="FacadeMultiMesh" type="MultiMeshInstance3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 7, -34)
+rotation_degrees = Vector3(-6, 180, 0)
+fov = 70.0
+current = true
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-45, 30, 0)
+light_energy = 1.2

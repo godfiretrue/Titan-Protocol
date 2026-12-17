@@ -9,6 +9,7 @@ extends CanvasLayer
 @onready var objective_label: Label = $Panel/ObjectiveLabel
 @onready var standing_label: Label = $Panel/StandingLabel
 @onready var consequence_label: Label = $Panel/ConsequenceLabel
+@onready var waypoint_label: Label = $Panel/WaypointLabel
 @onready var speed_label: Label = $DebugPanel/SpeedLabel
 @onready var state_label: Label = $DebugPanel/StateLabel
 @onready var fps_label: Label = $DebugPanel/FpsLabel
@@ -47,6 +48,10 @@ func show_mission(objective: String, standing: int) -> void:
 
 func show_consequence(text: String) -> void:
 	consequence_label.text = text
+
+func show_waypoint(text: String) -> void:
+	if waypoint_label != null:
+		waypoint_label.text = text
 
 func show_hit_marker() -> void:
 	if hit_marker == null:

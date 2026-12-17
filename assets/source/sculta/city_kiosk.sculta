@@ -1,0 +1,4 @@
+_body = box(2.2,1.6,2.4) | bevel("all",0.08)
+kiosk = union([_body, _body | add(box(2.5,1.9,0.16), at=(0,0,2.3)), _body | add(box(2.4,1.8,0.12), at=(0,0,-1.2))]) | mat("kiosk",color=(0.08,0.12,0.16),metallic=0.35,roughness=0.65)
+window = box(1.8,0.06,0.9) | mat("window",color=(0.0,0.16,0.18),emissive=(0.0,0.95,1.0))
+strip = box(2.4,0.08,0.08) | mat("strip",color=(0.16,0.0,0.04),emissive=(1.0,0.1,0.3))

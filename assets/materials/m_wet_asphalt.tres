@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://177pofjbqlg6"]
+
+[ext_resource type="Texture2D" uid="uid://ubbm2udn6tgk" path="res://assets/textures/cc0/Concrete049_Color.jpg" id="1_o8u7g"]
+[ext_resource type="Texture2D" uid="uid://cxh7fr00byib8" path="res://assets/textures/cc0/Concrete049_AmbientOcclusion.jpg" id="2_x17rt"]
+[ext_resource type="Texture2D" uid="uid://craptxxkxqtva" path="res://assets/textures/cc0/Concrete049_NormalGL.jpg" id="3_6sea7"]
+[ext_resource type="Texture2D" uid="uid://cfbco0urdkbbj" path="res://assets/textures/cc0/Concrete049_Roughness.jpg" id="4_qkpwa"]
+
+[resource]
+resource_name = "M_WetAsphalt"
+albedo_texture = ExtResource("1_o8u7g")
+roughness = 0.85
+roughness_texture = ExtResource("4_qkpwa")
+normal_enabled = true
+normal_texture = ExtResource("3_6sea7")
+ao_texture = ExtResource("2_x17rt")

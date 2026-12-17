@@ -1,0 +1,7 @@
+# Modular facade tile for the full-city rebuild.
+# Sculta is Z-up; Godot import converts to Y-up.
+# One tile is 4 m wide, 3 m tall, 0.2 m thick — repeat with MultiMesh.
+_base = box(4,0.2,3) | bevel("all",0.04)
+facade = union([_base, _base | add(box(3.4,0.1,0.12), at=(0,0.16,1.9)), _base | add(box(3.4,0.1,0.12), at=(0,0.16,0.6)), _base | add(box(2.2,0.12,0.5), at=(0,0.2,2.5)), _base | add(cyl(0.05,3,12), at=(1.7,0.2,1.5))]) | mat("facade",color=(0.09,0.13,0.17),metallic=0.25,roughness=0.65)
+_win = box(3.2,0.03,0.16)
+windows = union([_win, _win | add(box(3.2,0.03,0.16), at=(0,0,1.3)), _win | add(box(1.8,0.03,0.3), at=(0,0.04,0.6))]) | mat("window",color=(0.0,0.35,0.4),emissive=(0.0,0.9,1.0))

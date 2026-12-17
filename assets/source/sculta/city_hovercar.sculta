@@ -1,0 +1,3 @@
+_body = box(3.4,1.5,0.75) | bevel("all",0.18)
+car = union([_body, _body | add(box(2.0,1.2,0.55), at=(0,0,0.55)), _body | add(box(0.9,1.25,0.3), at=(-1.6,0,0.1)), _body | add(box(0.9,1.25,0.3), at=(1.6,0,0.1))]) | mat("car",color=(0.06,0.08,0.12),metallic=0.55,roughness=0.35)
+lights = union([box(0.1,1.0,0.16) | mat("lights",color=(0.0,0.12,0.16),emissive=(0.1,1.0,1.0)), box(0.1,0.8,0.14) | mat("lights",color=(0.16,0.0,0.03),emissive=(1.0,0.05,0.1))]) | mat("lights",color=(0.0,0.12,0.16),emissive=(0.1,1.0,1.0))

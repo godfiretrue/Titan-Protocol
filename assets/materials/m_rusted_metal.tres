@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bd0fswowl1a54"]
+
+[ext_resource type="Texture2D" uid="uid://cfga7y8snueca" path="res://assets/textures/cc0/Metal064_Color.jpg" id="1_6vqam"]
+[ext_resource type="Texture2D" uid="uid://bheplaqabusv8" path="res://assets/textures/cc0/Metal064_Metalness.jpg" id="2_nvvdx"]
+[ext_resource type="Texture2D" uid="uid://i14mgo1ixkec" path="res://assets/textures/cc0/Metal064_NormalGL.jpg" id="3_te5wh"]
+[ext_resource type="Texture2D" uid="uid://iblh4rv7qev7" path="res://assets/textures/cc0/Metal064_Roughness.jpg" id="4_l655g"]
+
+[resource]
+resource_name = "M_RustedMetal"
+albedo_texture = ExtResource("1_6vqam")
+metallic = 0.55
+metallic_texture = ExtResource("2_nvvdx")
+roughness = 0.7
+roughness_texture = ExtResource("4_l655g")
+normal_enabled = true
+normal_texture = ExtResource("3_te5wh")

@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://cbuvimehexivv"]
+
+[ext_resource type="Script" uid="uid://vhi71qwvw7v" path="res://scripts/levels/city_world.gd" id="1_610a8"]
+[ext_resource type="PackedScene" uid="uid://bi5k83aag70a7" path="res://scenes/player/pilot.tscn" id="2_p2lyk"]
+[ext_resource type="PackedScene" uid="uid://cnvpwtula53pn" path="res://scenes/titan/titan.tscn" id="3_utysa"]
+[ext_resource type="PackedScene" uid="uid://ci2men82f5g7g" path="res://scenes/enemies/bot.tscn" id="4_df3r1"]
+[ext_resource type="Resource" uid="uid://y27w6hqoxrh5" path="res://data/factions/kestrel.tres" id="5_t6bcj"]
+[ext_resource type="Resource" uid="uid://bcgnll6d674lu" path="res://data/factions/rust_hounds.tres" id="6_rsvkr"]
+[ext_resource type="Resource" uid="uid://i7fvjexvuw2s" path="res://data/factions/vulture.tres" id="7_chbk4"]
+[ext_resource type="Resource" uid="uid://douhos2gkjf54" path="res://data/factions/helix.tres" id="8_cjdtu"]
+[ext_resource type="Script" uid="uid://3qmrbfwj00wq" path="res://scripts/systems/mission_director.gd" id="9_kw2wx"]
+[ext_resource type="Resource" uid="uid://c5le168gvhdks" path="res://data/choices/spare_or_eliminate.tres" id="10_h0okd"]
+[ext_resource type="PackedScene" uid="uid://dyix3r3v477g1" path="res://assets/models/dropship.glb" id="11_iyjgq"]
+[ext_resource type="Script" uid="uid://b2a0bbmlk4fec" path="res://scripts/ui/debug_hud.gd" id="12_cqes3"]
+
+[node name="CityWorld" type="Node3D" unique_id=1455743951]
+script = ExtResource("1_610a8")
+
+[node name="Districts" type="Node3D" parent="." unique_id=822899870]
+
+[node name="Player" parent="." unique_id=235790141 instance=ExtResource("2_p2lyk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 12)
+
+[node name="Titan" parent="." unique_id=588465405 instance=ExtResource("3_utysa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 6)
+
+[node name="Bot1" parent="." unique_id=1185433687 instance=ExtResource("4_df3r1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -12)
+faction = ExtResource("5_t6bcj")
+is_mission_target = true
+
+[node name="Bot2" parent="." unique_id=451761429 instance=ExtResource("4_df3r1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, 100)
+faction = ExtResource("6_rsvkr")
+is_mission_target = true
+
+[node name="Bot3" parent="." unique_id=2082394600 instance=ExtResource("4_df3r1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, 250)
+faction = ExtResource("7_chbk4")
+is_mission_target = true
+
+[node name="Bot4" parent="." unique_id=1013794992 instance=ExtResource("4_df3r1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1, -18)
+faction = ExtResource("8_cjdtu")
+
+[node name="MissionDirector" type="Node" parent="." unique_id=1005500259]
+script = ExtResource("9_kw2wx")
+choice = ExtResource("10_h0okd")
+bot_scene = ExtResource("4_df3r1")
+reinforcement_faction = ExtResource("8_cjdtu")
+reinforcement_spawn = Vector3(0, 1, -40)
+objective_title = "CITY RECKONING"
+
+[node name="Dropship" parent="." unique_id=199141823 instance=ExtResource("11_iyjgq")]
+transform = Transform3D(-1.1, 0, -9.616505e-08, 0, 1.1, 0, 9.616505e-08, 0, -1.1, 0, 14, -34)
+
+[node name="DebugHud" type="CanvasLayer" parent="." unique_id=1070511653]
+script = ExtResource("12_cqes3")
+
+[node name="Panel" type="Panel" parent="DebugHud" unique_id=488755420]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 352.0
+offset_bottom = 242.0
+
+[node name="HealthLabel" type="Label" parent="DebugHud/Panel" unique_id=963490527]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 340.0
+offset_bottom = 32.0
+text = "HealthLabel"
+
+[node name="AmmoLabel" type="Label" parent="DebugHud/Panel" unique_id=1484093840]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 36.0
+offset_right = 340.0
+offset_bottom = 60.0
+text = "AmmoLabel"
+
+[node name="TitanLabel" type="Label" parent="DebugHud/Panel" unique_id=1060070195]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 64.0
+offset_right = 340.0
+offset_bottom = 88.0
+text = "TitanLabel"
+
+[node name="ObjectiveLabel" type="Label" parent="DebugHud/Panel" unique_id=1379580170]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 92.0
+offset_right = 340.0
+offset_bottom = 116.0
+text = "ObjectiveLabel"
+
+[node name="StandingLabel" type="Label" parent="DebugHud/Panel" unique_id=423063943]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 120.0
+offset_right = 340.0
+offset_bottom = 144.0
+text = "StandingLabel"
+
+[node name="ConsequenceLabel" type="Label" parent="DebugHud/Panel" unique_id=869777763]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 148.0
+offset_right = 340.0
+offset_bottom = 172.0
+
+[node name="WaypointLabel" type="Label" parent="DebugHud/Panel" unique_id=194834177]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 188.0
+offset_right = 338.0
+offset_bottom = 212.0
+text = "TARGET  --"
+
+[node name="DebugPanel" type="Panel" parent="DebugHud" unique_id=1020826964]
+offset_left = 12.0
+offset_top = 220.0
+offset_right = 240.0
+offset_bottom = 300.0
+
+[node name="SpeedLabel" type="Label" parent="DebugHud/DebugPanel" unique_id=615739906]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 220.0
+offset_bottom = 32.0
+text = "Speed"
+
+[node name="StateLabel" type="Label" parent="DebugHud/DebugPanel" unique_id=559047501]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 36.0
+offset_right = 220.0
+offset_bottom = 60.0
+text = "State"
+
+[node name="FpsLabel" type="Label" parent="DebugHud/DebugPanel" unique_id=761704080]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 64.0
+offset_right = 220.0
+offset_bottom = 88.0
+text = "FPS"
+
+[node name="HitMarker" type="Label" parent="DebugHud" unique_id=1180961104]
+offset_left = 560.0
+offset_top = 300.0
+offset_right = 592.0
+offset_bottom = 332.0
+text = "X"

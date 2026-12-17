@@ -1,0 +1,4 @@
+_core = box(8,8,12) | bevel("all",0.12)
+shell = union([_core, _core | add(box(8.4,8.4,0.3), at=(0,0,6.1)), _core | add(box(8.4,8.4,0.3), at=(0,0,-6.1)), _core | add(box(0.25,8.2,12), at=(3.9,0,0)), _core | add(box(8.2,0.25,12), at=(0,3.9,0))]) | mat("shell",color=(0.07,0.09,0.12),metallic=0.2,roughness=0.8)
+_trim = box(2.2,2.2,0.5) | bevel("all",0.06)
+roof = union([_trim, _trim | add(cyl(0.18,1.2,10), at=(0,0,0.85))]) | mat("roof",color=(0.12,0.14,0.18),metallic=0.45,roughness=0.5)

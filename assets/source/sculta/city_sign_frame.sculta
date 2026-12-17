@@ -1,0 +1,4 @@
+_a = box(3.4,0.16,0.18) | bevel("all",0.03)
+_b = box(0.16,0.16,1.8) | bevel("all",0.03)
+frame = union([_a, _a | add(box(3.4,0.16,0.18), at=(0,0,1.8)), _b | add(box(0.16,0.16,1.8), at=(-1.62,0,0.9)), _b | add(box(0.16,0.16,1.8), at=(1.62,0,0.9)), _b | add(box(0.16,0.16,0.8), at=(0,0,-0.4))]) | mat("frame",color=(0.05,0.06,0.08),metallic=0.7,roughness=0.4)
+panel = box(2.9,0.06,1.35) | mat("panel",color=(0.18,0.0,0.08),emissive=(1.0,0.05,0.45))

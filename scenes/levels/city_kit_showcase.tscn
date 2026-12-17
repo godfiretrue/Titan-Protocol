@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dml17f2iarj8j"]
+
+[ext_resource type="Script" uid="uid://de1sa5gbx7f7k" path="res://scripts/levels/city_kit_showcase.gd" id="1_gub32"]
+
+[node name="CityKitShowcase" type="Node3D" unique_id=2134033898]
+script = ExtResource("1_gub32")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1516175013]
+transform = Transform3D(-1, 1.21668995e-08, -8.657198e-08, 0, 0.99026805, 0.1391731, 8.742278e-08, 0.1391731, -0.99026805, 0, 10, -30)
+current = true
+fov = 70.0

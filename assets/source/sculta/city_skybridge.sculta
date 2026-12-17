@@ -1,0 +1,4 @@
+_deck = box(9,2.6,0.24) | bevel("all",0.05)
+_rail = box(9,0.12,0.12) | bevel("all",0.02)
+bridge = union([_deck, _rail | add(box(9,0.12,0.12), at=(0,-1.25,1.1)), _rail | add(box(9,0.12,0.12), at=(0,1.25,1.1)), _rail | add(box(0.12,2.6,1.1), at=(-4.4,0,0.55)), _rail | add(box(0.12,2.6,1.1), at=(4.4,0,0.55))]) | mat("bridge",color=(0.05,0.08,0.11),metallic=0.6,roughness=0.5)
+neon = union([box(9,0.06,0.06), box(9,0.06,0.06) | add(box(9,0.06,0.06), at=(0,2.5,0))]) | mat("neon",color=(0.0,0.14,0.18),emissive=(0.1,0.95,1.0))

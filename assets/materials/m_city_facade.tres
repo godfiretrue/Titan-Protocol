@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c0pkufs5i77li"]
+
+[ext_resource type="Texture2D" uid="uid://cl5dyge1pn5e0" path="res://assets/textures/cc0/Facade021A_Color.jpg" id="1_6k4wk"]
+[ext_resource type="Texture2D" uid="uid://rxettct2wtna" path="res://assets/textures/cc0/Facade021A_AmbientOcclusion.jpg" id="2_13bjv"]
+[ext_resource type="Texture2D" uid="uid://u46c48k5bwje" path="res://assets/textures/cc0/Facade021A_Metalness.jpg" id="3_0rb5a"]
+[ext_resource type="Texture2D" uid="uid://d1lltb3mq7s2f" path="res://assets/textures/cc0/Facade021A_NormalGL.jpg" id="4_1kh3v"]
+[ext_resource type="Texture2D" uid="uid://b4xvoejnsxb5l" path="res://assets/textures/cc0/Facade021A_Roughness.jpg" id="5_gp3xg"]
+
+[resource]
+resource_name = "M_CityFacade"
+albedo_texture = ExtResource("1_6k4wk")
+metallic = 0.25
+metallic_texture = ExtResource("3_0rb5a")
+roughness = 0.6
+roughness_texture = ExtResource("5_gp3xg")
+normal_enabled = true
+normal_texture = ExtResource("4_1kh3v")
+ao_texture = ExtResource("2_13bjv")

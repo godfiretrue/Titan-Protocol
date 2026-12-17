@@ -1,0 +1,4 @@
+_bar = box(4.2,0.1,0.1) | bevel("all",0.02)
+_post = box(0.12,0.12,1.1) | bevel("all",0.02)
+rail = union([_bar, _bar | add(box(4.2,0.1,0.1), at=(0,0,1.05)), _post | add(box(0.12,0.12,1.1), at=(-2,0,0.55)), _post | add(box(0.12,0.12,1.1), at=(0,0,0.55)), _post | add(box(0.12,0.12,1.1), at=(2,0,0.55))]) | mat("rail",color=(0.1,0.12,0.14),metallic=0.6,roughness=0.45)
+glow = box(4.2,0.05,0.05) | mat("glow",color=(0.0,0.12,0.16),emissive=(0.1,0.9,1.0))
